@@ -1,0 +1,537 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 8em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://E:\ALTIUM\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">29.08.2025</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">17:03:02</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc" class="file"><acronym title="C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc">C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">13</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">50</td></tr>
+</table>
+</td>
+</table><a name="IDQZFJFDXRHO1KD035YVMPEIP1ZF34GOYRZVCUNKFNCUJ1UTZ0J0C"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDRZZZLIIJANGULJXLBCN1WJQABDRXCUEC34XGPDO3CHUYZDYCSLAF">Unplated multi-layer pad(s) detected</a></td>
+<td class="column2">13</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">13</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFWF5TXXQXYPQIYW05Q4ALH3L1KERUWV5JIM5NOGEMIKJUW0ALKQ">Clearance Constraint (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDUGI2KQ32AGACCZPHKW3THSIKXKSS1S1WGCK3HWD4N511BVRTPMO">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNWAK3DBFQH2QMTHN55HFDN2GGLH3ZPVX3BS0YRAOUXLGIGGKGN">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">13</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKTJ2P3TQXBKJKZKHB1UIFVBKGC2OYMBSHH050TJSU2LNBLVZFXMM">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDK4KL5VCRGEF0EQNV53ZFZZFXWJ1RF5MQNW3KXZHX5RTHBLELWDMF">Width Constraint (Min=0.254mm) (Max=1.5mm) (Preferred=0.5mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHFWPLUHGVWR0L3AQZAKPNMAOHP0TU0I0IS51C4LTR5OVXLKZB43J">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNFIEQXNBBEF3KZXV2NNDXBBMZG3FGPGQZRF3YBO2OHCEV01QIUXL">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDF5APFQICMTFXKWNXJJYDZD4SRBJSET0LOAQ54JFVGV3LDQRN0UKN">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID5IOILFBCTQOJIVATHBXX5HMDYCG22P10EBSJGPLISNQEYB4FPHBP">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">28</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDMAO5AKW2JJ1NFID0I3NGV2WQOJZJWDM5ARZ55BHNOF0LSWI1BF5I">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">8</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVIIQMOU11423PIDQWT01HY0OAEWHVSASL444F2BLJXMTB5BX1CEK">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDDBZYO3GA1IRR4NQNDRRGFZ1NI52QGN5QF5HW2OBQJ3BVOSCIRBP">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDC5FYK4GQFCFCCLEQBPKHN5HGXFKB0AROXQRTHRKNVJO0FC4CULBD">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">50</td>
+</tr>
+</table><br><a name="IDIJLZZVGCTUFIMUJD4LBRXGJD5NBPPYN135EGBZCZFGEPJKHVA5RO"><h2>Warnings</h2></a><a name="IDRZZZLIIJANGULJXLBCN1WJQABDRXCUEC34XGPDO3CHUYZDYCSLAF"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="warning">Unplated multi-layer pad(s) detected</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4996mil|Location2.X=5043.37mil|Location1.Y=2909.386mil|Location2.Y=2956.756mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4996mil|Location2.X=5043.37mil|Location1.Y=2909.386mil|Location2.Y=2956.756mil|Absolute=True">Pad Q1-1(47.5mm,10.5mm) on Multi-Layer</acronym></a> on <a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4996mil|Location2.X=5318.961mil|Location1.Y=2600.331mil|Location2.Y=3120.142mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4996mil|Location2.X=5318.961mil|Location1.Y=2600.331mil|Location2.Y=3120.142mil|Absolute=True">Net NetC4_2</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4996mil|Location2.X=5043.37mil|Location1.Y=3102.299mil|Location2.Y=3149.669mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4996mil|Location2.X=5043.37mil|Location1.Y=3102.299mil|Location2.Y=3149.669mil|Absolute=True">Pad Q1-2(47.5mm,15.4mm) on Multi-Layer</acronym></a> on <a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4996mil|Location2.X=5366.205mil|Location1.Y=2600.331mil|Location2.Y=3163.449mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4996mil|Location2.X=5366.205mil|Location1.Y=2600.331mil|Location2.Y=3163.449mil|Absolute=True">Net NetC3_2</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5751.906mil|Location2.X=5830.772mil|Location1.Y=2810.961mil|Location2.Y=2889.827mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5751.906mil|Location2.X=5830.772mil|Location1.Y=2810.961mil|Location2.Y=2889.827mil|Absolute=True">Pad P1-6(67.1mm,8.4mm) on Multi-Layer</acronym></a> on <a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5440.882mil|Location2.X=6622.11mil|Location1.Y=2810.961mil|Location2.Y=4297.307mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5440.882mil|Location2.X=6622.11mil|Location1.Y=2810.961mil|Location2.Y=4297.307mil|Absolute=True">Net NetC7_1</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5751.906mil|Location2.X=5830.772mil|Location1.Y=2712.535mil|Location2.Y=2791.401mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5751.906mil|Location2.X=5830.772mil|Location1.Y=2712.535mil|Location2.Y=2791.401mil|Absolute=True">Pad P1-5(67.1mm,5.9mm) on Multi-Layer</acronym></a> on <a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3588.52mil|Location2.X=6004mil|Location1.Y=2602.33mil|Location2.Y=4167.386mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3588.52mil|Location2.X=6004mil|Location1.Y=2602.33mil|Location2.Y=4167.386mil|Absolute=True">Net +5V</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5751.906mil|Location2.X=5830.772mil|Location1.Y=2614.11mil|Location2.Y=2692.976mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5751.906mil|Location2.X=5830.772mil|Location1.Y=2614.11mil|Location2.Y=2692.976mil|Absolute=True">Pad P1-4(67.1mm,3.4mm) on Multi-Layer</acronym></a> on <a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3279.465mil|Location2.X=6626.047mil|Location1.Y=2600.331mil|Location2.Y=4433.134mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3279.465mil|Location2.X=6626.047mil|Location1.Y=2600.331mil|Location2.Y=4433.134mil|Absolute=True">Net GND</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5649.543mil|Location2.X=5728.409mil|Location1.Y=2810.961mil|Location2.Y=2889.827mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5649.543mil|Location2.X=5728.409mil|Location1.Y=2810.961mil|Location2.Y=2889.827mil|Absolute=True">Pad P1-1(64.5mm,8.4mm) on Multi-Layer</acronym></a> on <a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5621.984mil|Location2.X=5765.221mil|Location1.Y=2810.961mil|Location2.Y=3120.142mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5621.984mil|Location2.X=5765.221mil|Location1.Y=2810.961mil|Location2.Y=3120.142mil|Absolute=True">Net NetDD1_17</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5649.543mil|Location2.X=5728.409mil|Location1.Y=2712.535mil|Location2.Y=2791.401mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5649.543mil|Location2.X=5728.409mil|Location1.Y=2712.535mil|Location2.Y=2791.401mil|Absolute=True">Pad P1-2(64.5mm,5.9mm) on Multi-Layer</acronym></a> on <a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5566.866mil|Location2.X=5811.48mil|Location1.Y=2712.535mil|Location2.Y=3073.291mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5566.866mil|Location2.X=5811.48mil|Location1.Y=2712.535mil|Location2.Y=3073.291mil|Absolute=True">Net NetDD1_16</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5649.543mil|Location2.X=5728.409mil|Location1.Y=2614.11mil|Location2.Y=2692.976mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5649.543mil|Location2.X=5728.409mil|Location1.Y=2614.11mil|Location2.Y=2692.976mil|Absolute=True">Pad P1-3(64.5mm,3.4mm) on Multi-Layer</acronym></a> on <a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5363.717mil|Location2.X=5728.409mil|Location1.Y=2614.11mil|Location2.Y=3147.11mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5363.717mil|Location2.X=5728.409mil|Location1.Y=2614.11mil|Location2.Y=3147.11mil|Absolute=True">Net NetDD1_15</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5670.803mil|Location2.X=5757.543mil|Location1.Y=3976.315mil|Location2.Y=4063.055mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5670.803mil|Location2.X=5757.543mil|Location1.Y=3976.315mil|Location2.Y=4063.055mil|Absolute=True">Pad IC1-3(65.14mm,38.1mm) on Multi-Layer</acronym></a> on <a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5661.354mil|Location2.X=5767.779mil|Location1.Y=3681.039mil|Location2.Y=4063.055mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5661.354mil|Location2.X=5767.779mil|Location1.Y=3681.039mil|Location2.Y=4063.055mil|Absolute=True">Net NetC6_1</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5570.803mil|Location2.X=5657.543mil|Location1.Y=3976.315mil|Location2.Y=4063.055mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5570.803mil|Location2.X=5657.543mil|Location1.Y=3976.315mil|Location2.Y=4063.055mil|Absolute=True">Pad IC1-2(62.6mm,38.1mm) on Multi-Layer</acronym></a> on <a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3279.465mil|Location2.X=6626.047mil|Location1.Y=2600.331mil|Location2.Y=4433.134mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3279.465mil|Location2.X=6626.047mil|Location1.Y=2600.331mil|Location2.Y=4433.134mil|Absolute=True">Net GND</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5470.803mil|Location2.X=5557.543mil|Location1.Y=3976.315mil|Location2.Y=4063.055mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5470.803mil|Location2.X=5557.543mil|Location1.Y=3976.315mil|Location2.Y=4063.055mil|Absolute=True">Pad IC1-1(60.06mm,38.1mm) on Multi-Layer</acronym></a> on <a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5346.394mil|Location2.X=5557.543mil|Location1.Y=3366.079mil|Location2.Y=4063.055mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5346.394mil|Location2.X=5557.543mil|Location1.Y=3366.079mil|Location2.Y=4063.055mil|Absolute=True">Net NetDD1_32</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4631.827mil|Location2.X=4718.567mil|Location1.Y=3194.819mil|Location2.Y=3281.559mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4631.827mil|Location2.X=4718.567mil|Location1.Y=3194.819mil|Location2.Y=3281.559mil|Absolute=True">Pad VD1-2(38.75mm,18.25mm) on Multi-Layer</acronym></a> on <a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3897.575mil|Location2.X=4718.567mil|Location1.Y=2883.795mil|Location2.Y=3281.559mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3897.575mil|Location2.X=4718.567mil|Location1.Y=2883.795mil|Location2.Y=3281.559mil|Absolute=True">Net NetC1_2</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4041.276mil|Location2.X=4128.016mil|Location1.Y=3194.819mil|Location2.Y=3281.559mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4041.276mil|Location2.X=4128.016mil|Location1.Y=3194.819mil|Location2.Y=3281.559mil|Absolute=True">Pad VD1-1(23.75mm,18.25mm) on Multi-Layer</acronym></a> on <a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3283.402mil|Location2.X=4128.016mil|Location1.Y=2964.504mil|Location2.Y=3626.047mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3283.402mil|Location2.X=4128.016mil|Location1.Y=2964.504mil|Location2.Y=3626.047mil|Absolute=True">Net +12/24V</acronym></a></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDNWAK3DBFQH2QMTHN55HFDN2GGLH3ZPVX3BS0YRAOUXLGIGGKGN"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5514.173mil|Location2.X=5714.173mil|Location1.Y=3919.685mil|Location2.Y=4119.685mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5514.173mil|Location2.X=5714.173mil|Location1.Y=3919.685mil|Location2.Y=4119.685mil|Absolute=True">Un-Routed Net Constraint:  </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5691.339mil|Location2.X=5891.339mil|Location1.Y=2553.543mil|Location2.Y=2753.543mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5691.339mil|Location2.X=5891.339mil|Location1.Y=2553.543mil|Location2.Y=2753.543mil|Absolute=True">Un-Routed Net Constraint:  </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3984.646mil|Location2.X=4184.646mil|Location1.Y=3138.189mil|Location2.Y=3338.189mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3984.646mil|Location2.X=4184.646mil|Location1.Y=3138.189mil|Location2.Y=3338.189mil|Absolute=True">Un-Routed Net Constraint: Track (12.5mm,18.25mm)(23.75mm,18.25mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4575.197mil|Location2.X=4775.197mil|Location1.Y=3138.189mil|Location2.Y=3338.189mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4575.197mil|Location2.X=4775.197mil|Location1.Y=3138.189mil|Location2.Y=3338.189mil|Absolute=True">Un-Routed Net Constraint: Track (31.1mm,10.6mm)(38.75mm,18.25mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4919.685mil|Location2.X=5119.685mil|Location1.Y=2833.071mil|Location2.Y=3033.071mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4919.685mil|Location2.X=5119.685mil|Location1.Y=2833.071mil|Location2.Y=3033.071mil|Absolute=True">Un-Routed Net Constraint: Track (47.5mm,10.5mm)(48.196mm,9.804mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4919.685mil|Location2.X=5119.685mil|Location1.Y=3025.984mil|Location2.Y=3225.984mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4919.685mil|Location2.X=5119.685mil|Location1.Y=3025.984mil|Location2.Y=3225.984mil|Absolute=True">Un-Routed Net Constraint: Net NetC3_2 Between Track (47.5mm,13.75mm)(47.5mm,15.4mm) on Bottom Layer And Track (47.5mm,15.4mm)(48.65mm,15.4mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5414.173mil|Location2.X=5614.173mil|Location1.Y=3919.685mil|Location2.Y=4119.685mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5414.173mil|Location2.X=5614.173mil|Location1.Y=3919.685mil|Location2.Y=4119.685mil|Absolute=True">Un-Routed Net Constraint: Track (60.06mm,30.31mm)(60.06mm,38.1mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5588.976mil|Location2.X=5788.976mil|Location1.Y=2553.543mil|Location2.Y=2753.543mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5588.976mil|Location2.X=5788.976mil|Location1.Y=2553.543mil|Location2.Y=2753.543mil|Absolute=True">Un-Routed Net Constraint: Track (62.125mm,5.775mm)(64.5mm,3.4mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5577.33mil|Location2.X=5788.976mil|Location1.Y=2663.615mil|Location2.Y=2851.968mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5577.33mil|Location2.X=5788.976mil|Location1.Y=2663.615mil|Location2.Y=2851.968mil|Absolute=True">Un-Routed Net Constraint: Track (64.204mm,6.196mm)(64.5mm,5.9mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5588.976mil|Location2.X=5788.976mil|Location1.Y=2750.394mil|Location2.Y=2950.394mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5588.976mil|Location2.X=5788.976mil|Location1.Y=2750.394mil|Location2.Y=2950.394mil|Absolute=True">Un-Routed Net Constraint: Track (64.5mm,8.4mm)(64.5mm,10.697mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5614.173mil|Location2.X=5814.173mil|Location1.Y=3919.685mil|Location2.Y=4119.685mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5614.173mil|Location2.X=5814.173mil|Location1.Y=3919.685mil|Location2.Y=4119.685mil|Absolute=True">Un-Routed Net Constraint: Track (65.14mm,30.61mm)(65.14mm,38.1mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5691.339mil|Location2.X=5891.339mil|Location1.Y=2651.968mil|Location2.Y=2851.968mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5691.339mil|Location2.X=5891.339mil|Location1.Y=2651.968mil|Location2.Y=2851.968mil|Absolute=True">Un-Routed Net Constraint: Track (67.1mm,5.9mm)(71.375mm,10.175mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5480.842mil|Location2.X=5791.339mil|Location1.Y=2850.394mil|Location2.Y=3532.937mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5480.842mil|Location2.X=5791.339mil|Location1.Y=2850.394mil|Location2.Y=3532.937mil|Absolute=True">Un-Routed Net Constraint: Via (59.95mm,25mm) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID5IOILFBCTQOJIVATHBXX5HMDYCG22P10EBSJGPLISNQEYB4FPHBP"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3305.398mil|Location2.Y=3316.648mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3305.398mil|Location2.Y=3316.648mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-1(54.5mm,20.5mm) on Top Layer And Pad DD1-2(54.5mm,19.7mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5401.855mil|Location2.X=5413.105mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5401.855mil|Location2.X=5413.105mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-10(56.95mm,13.3mm) on Top Layer And Pad DD1-11(57.75mm,13.3mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5370.359mil|Location2.X=5381.609mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5370.359mil|Location2.X=5381.609mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-10(56.95mm,13.3mm) on Top Layer And Pad DD1-9(56.15mm,13.3mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5433.351mil|Location2.X=5444.601mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5433.351mil|Location2.X=5444.601mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-11(57.75mm,13.3mm) on Top Layer And Pad DD1-12(58.55mm,13.3mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5464.847mil|Location2.X=5476.097mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5464.847mil|Location2.X=5476.097mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-12(58.55mm,13.3mm) on Top Layer And Pad DD1-13(59.35mm,13.3mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5496.343mil|Location2.X=5507.593mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5496.343mil|Location2.X=5507.593mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-13(59.35mm,13.3mm) on Top Layer And Pad DD1-14(60.15mm,13.3mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5527.839mil|Location2.X=5539.089mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5527.839mil|Location2.X=5539.089mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-14(60.15mm,13.3mm) on Top Layer And Pad DD1-15(60.95mm,13.3mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5559.336mil|Location2.X=5570.586mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5559.336mil|Location2.X=5570.586mil|Location1.Y=3013.997mil|Location2.Y=3025.247mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-15(60.95mm,13.3mm) on Top Layer And Pad DD1-16(61.75mm,13.3mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3116.422mil|Location2.Y=3127.672mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3116.422mil|Location2.Y=3127.672mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-17(63.4mm,14.9mm) on Top Layer And Pad DD1-18(63.4mm,15.7mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3147.918mil|Location2.Y=3159.168mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3147.918mil|Location2.Y=3159.168mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-18(63.4mm,15.7mm) on Top Layer And Pad DD1-19(63.4mm,16.5mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3179.414mil|Location2.Y=3190.664mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3179.414mil|Location2.Y=3190.664mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-19(63.4mm,16.5mm) on Top Layer And Pad DD1-20(63.4mm,17.3mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3273.903mil|Location2.Y=3285.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3273.903mil|Location2.Y=3285.153mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-2(54.5mm,19.7mm) on Top Layer And Pad DD1-3(54.5mm,18.9mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3210.91mil|Location2.Y=3222.16mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3210.91mil|Location2.Y=3222.16mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-20(63.4mm,17.3mm) on Top Layer And Pad DD1-21(63.4mm,18.1mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3242.406mil|Location2.Y=3253.656mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3242.406mil|Location2.Y=3253.656mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-21(63.4mm,18.1mm) on Top Layer And Pad DD1-22(63.4mm,18.9mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3273.903mil|Location2.Y=3285.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3273.903mil|Location2.Y=3285.153mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-22(63.4mm,18.9mm) on Top Layer And Pad DD1-23(63.4mm,19.7mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3305.398mil|Location2.Y=3316.648mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5663.729mil|Location2.X=5674.979mil|Location1.Y=3305.398mil|Location2.Y=3316.648mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-23(63.4mm,19.7mm) on Top Layer And Pad DD1-24(63.4mm,20.5mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5559.336mil|Location2.X=5570.586mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5559.336mil|Location2.X=5570.586mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-25(61.75mm,22.1mm) on Top Layer And Pad DD1-26(60.95mm,22.1mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5527.84mil|Location2.X=5539.09mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5527.84mil|Location2.X=5539.09mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-26(60.95mm,22.1mm) on Top Layer And Pad DD1-27(60.15mm,22.1mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5496.343mil|Location2.X=5507.593mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5496.343mil|Location2.X=5507.593mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-27(60.15mm,22.1mm) on Top Layer And Pad DD1-28(59.35mm,22.1mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5464.847mil|Location2.X=5476.097mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5464.847mil|Location2.X=5476.097mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-28(59.35mm,22.1mm) on Top Layer And Pad DD1-29(58.55mm,22.1mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5433.351mil|Location2.X=5444.601mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5433.351mil|Location2.X=5444.601mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-29(58.55mm,22.1mm) on Top Layer And Pad DD1-30(57.75mm,22.1mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3242.406mil|Location2.Y=3253.656mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3242.406mil|Location2.Y=3253.656mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-3(54.5mm,18.9mm) on Top Layer And Pad DD1-4(54.5mm,18.1mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5401.855mil|Location2.X=5413.105mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5401.855mil|Location2.X=5413.105mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-30(57.75mm,22.1mm) on Top Layer And Pad DD1-31(56.95mm,22.1mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5370.359mil|Location2.X=5381.609mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5370.359mil|Location2.X=5381.609mil|Location1.Y=3407.824mil|Location2.Y=3419.074mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-31(56.95mm,22.1mm) on Top Layer And Pad DD1-32(56.15mm,22.1mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3210.91mil|Location2.Y=3222.16mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3210.91mil|Location2.Y=3222.16mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-4(54.5mm,18.1mm) on Top Layer And Pad DD1-5(54.5mm,17.3mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3179.414mil|Location2.Y=3190.664mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3179.414mil|Location2.Y=3190.664mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-5(54.5mm,17.3mm) on Top Layer And Pad DD1-6(54.5mm,16.5mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3147.918mil|Location2.Y=3159.168mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3147.918mil|Location2.Y=3159.168mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-6(54.5mm,16.5mm) on Top Layer And Pad DD1-7(54.5mm,15.7mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3116.422mil|Location2.Y=3127.672mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5265.966mil|Location2.X=5277.216mil|Location1.Y=3116.422mil|Location2.Y=3127.672mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad DD1-7(54.5mm,15.7mm) on Top Layer And Pad DD1-8(54.5mm,14.9mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDMAO5AKW2JJ1NFID0I3NGV2WQOJZJWDM5ARZ55BHNOF0LSWI1BF5I"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5395.95mil|Location2.X=5407.2mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5395.95mil|Location2.X=5407.2mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.25mm &lt; 0.254mm) Between Pad DD1-10(56.95mm,13.3mm) on Top Layer And Track (53.6mm,12.5mm)(64.25mm,12.5mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5427.446mil|Location2.X=5438.696mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5427.446mil|Location2.X=5438.696mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.25mm &lt; 0.254mm) Between Pad DD1-11(57.75mm,13.3mm) on Top Layer And Track (53.6mm,12.5mm)(64.25mm,12.5mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5458.942mil|Location2.X=5470.192mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5458.942mil|Location2.X=5470.192mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.25mm &lt; 0.254mm) Between Pad DD1-12(58.55mm,13.3mm) on Top Layer And Track (53.6mm,12.5mm)(64.25mm,12.5mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5490.438mil|Location2.X=5501.688mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5490.438mil|Location2.X=5501.688mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.25mm &lt; 0.254mm) Between Pad DD1-13(59.35mm,13.3mm) on Top Layer And Track (53.6mm,12.5mm)(64.25mm,12.5mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5521.934mil|Location2.X=5533.184mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5521.934mil|Location2.X=5533.184mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.25mm &lt; 0.254mm) Between Pad DD1-14(60.15mm,13.3mm) on Top Layer And Track (53.6mm,12.5mm)(64.25mm,12.5mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5553.43mil|Location2.X=5564.68mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5553.43mil|Location2.X=5564.68mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.25mm &lt; 0.254mm) Between Pad DD1-15(60.95mm,13.3mm) on Top Layer And Track (53.6mm,12.5mm)(64.25mm,12.5mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5584.926mil|Location2.X=5596.176mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5584.926mil|Location2.X=5596.176mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.25mm &lt; 0.254mm) Between Pad DD1-16(61.75mm,13.3mm) on Top Layer And Track (53.6mm,12.5mm)(64.25mm,12.5mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5364.454mil|Location2.X=5375.704mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5364.454mil|Location2.X=5375.704mil|Location1.Y=3013.076mil|Location2.Y=3024.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.25mm &lt; 0.254mm) Between Pad DD1-9(56.15mm,13.3mm) on Top Layer And Track (53.6mm,12.5mm)(64.25mm,12.5mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.25mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDVIIQMOU11423PIDQWT01HY0OAEWHVSASL444F2BLJXMTB5BX1CEK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80 %D0%B4%D0%BB%D1%8F %D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9 %D0%BB%D0%B5%D0%BD%D1%82%D1%8B (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5674.157mil|Location2.X=5681.824mil|Location1.Y=3828.844mil|Location2.Y=3836.51mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\Kwork\Контроллер для светодиодной ленты (RGB)\Контроллер для светодиодной ленты (RGB)\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5674.157mil|Location2.X=5681.824mil|Location1.Y=3828.844mil|Location2.Y=3836.51mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "C6" (63.688mm,32.749mm) on Top Overlay And Track (58.66mm,33.35mm)(66.56mm,33.35mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

@@ -1,0 +1,152 @@
+Added Component: Designator=C1(C 1206)
+Added Component: Designator=C2(C 1206)
+Added Component: Designator=C3(C 1206)
+Added Component: Designator=C4(C 1206)
+Added Component: Designator=C5(TANTCAP case E)
+Added Component: Designator=C6(C 1206)
+Added Component: Designator=C7(C 1206)
+Added Component: Designator=DD1(ATmega328P-AU-TQFP-32)
+Added Component: Designator=IC1(TSOP38238)
+Added Component: Designator=L1(CM322522 induction 1206)
+Added Component: Designator=P1(6 pin header 1 mm)
+Added Component: Designator=Q1(HC49S 16 MHz)
+Added Component: Designator=R1(r 1206)
+Added Component: Designator=R2(r 1206)
+Added Component: Designator=R3(r 1206)
+Added Component: Designator=R4(r 1206)
+Added Component: Designator=R5(r 1206)
+Added Component: Designator=R6(r 1206)
+Added Component: Designator=R7(r 1206)
+Added Component: Designator=R8(r 1206)
+Added Component: Designator=SB1(Тактильная кнопка 2-1977223-8 ACTSMT 160gf, Top Actuated, SMD, Round Button)
+Added Component: Designator=SB2(Тактильная кнопка 2-1977223-8 ACTSMT 160gf, Top Actuated, SMD, Round Button)
+Added Component: Designator=SB3(Тактильная кнопка 2-1977223-8 ACTSMT 160gf, Top Actuated, SMD, Round Button)
+Added Component: Designator=SB4(Тактильная кнопка 2-1977223-8 ACTSMT 160gf, Top Actuated, SMD, Round Button)
+Added Component: Designator=SB5(Тактильная кнопка 2-1977223-8 ACTSMT 160gf, Top Actuated, SMD, Round Button)
+Added Component: Designator=ST1(LM2576HVS - 5.0V - TO263-5L)
+Added Component: Designator=VD1(1N5822 DIODE)
+Added Component: Designator=VT1(IRLZ44NS-D2PAK / TO-263)
+Added Component: Designator=VT2(IRLZ44NS-D2PAK / TO-263)
+Added Component: Designator=VT3(IRLZ44NS-D2PAK / TO-263)
+Added Pin To Net: NetName=+5V Pin=C5-2
+Added Pin To Net: NetName=+5V Pin=C6-2
+Added Pin To Net: NetName=+5V Pin=DD1-4
+Added Pin To Net: NetName=+5V Pin=DD1-6
+Added Pin To Net: NetName=+5V Pin=DD1-18
+Added Pin To Net: NetName=+5V Pin=L1-2
+Added Pin To Net: NetName=+5V Pin=P1-5
+Added Pin To Net: NetName=+5V Pin=R4-2
+Added Pin To Net: NetName=+5V Pin=R5-1
+Added Pin To Net: NetName=+5V Pin=R6-1
+Added Pin To Net: NetName=+5V Pin=R7-1
+Added Pin To Net: NetName=+5V Pin=R8-1
+Added Pin To Net: NetName=+5V Pin=ST1-4
+Added Net: Name=+5V
+Added Pin To Net: NetName=+12/24V Pin=VD1-1
+Added Net: Name=+12/24V
+Added Pin To Net: NetName=BLUE Pin=VT3-2
+Added Net: Name=BLUE
+Added Pin To Net: NetName=GND Pin=C1-1
+Added Pin To Net: NetName=GND Pin=C2-2
+Added Pin To Net: NetName=GND Pin=C3-1
+Added Pin To Net: NetName=GND Pin=C4-1
+Added Pin To Net: NetName=GND Pin=C5-1
+Added Pin To Net: NetName=GND Pin=C7-2
+Added Pin To Net: NetName=GND Pin=DD1-3
+Added Pin To Net: NetName=GND Pin=DD1-5
+Added Pin To Net: NetName=GND Pin=DD1-21
+Added Pin To Net: NetName=GND Pin=IC1-2
+Added Pin To Net: NetName=GND Pin=P1-4
+Added Pin To Net: NetName=GND Pin=SB1-3
+Added Pin To Net: NetName=GND Pin=SB3-4
+Added Pin To Net: NetName=GND Pin=ST1-3
+Added Pin To Net: NetName=GND Pin=ST1-3
+Added Pin To Net: NetName=GND Pin=ST1-5
+Added Pin To Net: NetName=GND Pin=VT1-3
+Added Pin To Net: NetName=GND Pin=VT2-3
+Added Pin To Net: NetName=GND Pin=VT3-3
+Added Net: Name=GND
+Added Pin To Net: NetName=GREEN Pin=VT2-2
+Added Net: Name=GREEN
+Added Pin To Net: NetName=NetC1_2 Pin=C1-2
+Added Pin To Net: NetName=NetC1_2 Pin=C2-1
+Added Pin To Net: NetName=NetC1_2 Pin=ST1-1
+Added Pin To Net: NetName=NetC1_2 Pin=VD1-2
+Added Net: Name=NetC1_2
+Added Pin To Net: NetName=NetC3_2 Pin=C3-2
+Added Pin To Net: NetName=NetC3_2 Pin=DD1-7
+Added Pin To Net: NetName=NetC3_2 Pin=Q1-2
+Added Net: Name=NetC3_2
+Added Pin To Net: NetName=NetC4_2 Pin=C4-2
+Added Pin To Net: NetName=NetC4_2 Pin=DD1-8
+Added Pin To Net: NetName=NetC4_2 Pin=Q1-1
+Added Net: Name=NetC4_2
+Added Pin To Net: NetName=NetC6_1 Pin=C6-1
+Added Pin To Net: NetName=NetC6_1 Pin=IC1-3
+Added Net: Name=NetC6_1
+Added Pin To Net: NetName=NetC7_1 Pin=C7-1
+Added Pin To Net: NetName=NetC7_1 Pin=DD1-29
+Added Pin To Net: NetName=NetC7_1 Pin=P1-6
+Added Pin To Net: NetName=NetC7_1 Pin=SB3-2
+Added Net: Name=NetC7_1
+Added Pin To Net: NetName=NetDD1_1 Pin=DD1-1
+Added Pin To Net: NetName=NetDD1_1 Pin=R1-2
+Added Net: Name=NetDD1_1
+Added Pin To Net: NetName=NetDD1_2 Pin=DD1-2
+Added Pin To Net: NetName=NetDD1_2 Pin=R2-2
+Added Net: Name=NetDD1_2
+Added Pin To Net: NetName=NetDD1_9 Pin=DD1-9
+Added Pin To Net: NetName=NetDD1_9 Pin=R3-2
+Added Net: Name=NetDD1_9
+Added Pin To Net: NetName=NetDD1_10 Pin=DD1-10
+Added Pin To Net: NetName=NetDD1_10 Pin=SB1-1
+Added Net: Name=NetDD1_10
+Added Pin To Net: NetName=NetDD1_12 Pin=DD1-12
+Added Pin To Net: NetName=NetDD1_12 Pin=SB2-1
+Added Net: Name=NetDD1_12
+Added Pin To Net: NetName=NetDD1_13 Pin=DD1-13
+Added Pin To Net: NetName=NetDD1_13 Pin=SB4-1
+Added Net: Name=NetDD1_13
+Added Pin To Net: NetName=NetDD1_14 Pin=DD1-14
+Added Pin To Net: NetName=NetDD1_14 Pin=SB5-1
+Added Net: Name=NetDD1_14
+Added Pin To Net: NetName=NetDD1_15 Pin=DD1-15
+Added Pin To Net: NetName=NetDD1_15 Pin=P1-3
+Added Net: Name=NetDD1_15
+Added Pin To Net: NetName=NetDD1_16 Pin=DD1-16
+Added Pin To Net: NetName=NetDD1_16 Pin=P1-2
+Added Net: Name=NetDD1_16
+Added Pin To Net: NetName=NetDD1_17 Pin=DD1-17
+Added Pin To Net: NetName=NetDD1_17 Pin=P1-1
+Added Net: Name=NetDD1_17
+Added Pin To Net: NetName=NetDD1_32 Pin=DD1-32
+Added Pin To Net: NetName=NetDD1_32 Pin=IC1-1
+Added Pin To Net: NetName=NetDD1_32 Pin=R4-1
+Added Net: Name=NetDD1_32
+Added Pin To Net: NetName=NetL1_1 Pin=L1-1
+Added Pin To Net: NetName=NetL1_1 Pin=ST1-2
+Added Net: Name=NetL1_1
+Added Pin To Net: NetName=NetR1_1 Pin=R1-1
+Added Pin To Net: NetName=NetR1_1 Pin=VT1-1
+Added Net: Name=NetR1_1
+Added Pin To Net: NetName=NetR2_1 Pin=R2-1
+Added Pin To Net: NetName=NetR2_1 Pin=VT2-1
+Added Net: Name=NetR2_1
+Added Pin To Net: NetName=NetR3_1 Pin=R3-1
+Added Pin To Net: NetName=NetR3_1 Pin=VT3-1
+Added Net: Name=NetR3_1
+Added Pin To Net: NetName=NetR5_2 Pin=R5-2
+Added Pin To Net: NetName=NetR5_2 Pin=SB2-3
+Added Net: Name=NetR5_2
+Added Pin To Net: NetName=NetR6_2 Pin=R6-2
+Added Pin To Net: NetName=NetR6_2 Pin=SB3-1
+Added Net: Name=NetR6_2
+Added Pin To Net: NetName=NetR7_2 Pin=R7-2
+Added Pin To Net: NetName=NetR7_2 Pin=SB4-3
+Added Net: Name=NetR7_2
+Added Pin To Net: NetName=NetR8_2 Pin=R8-2
+Added Pin To Net: NetName=NetR8_2 Pin=SB5-3
+Added Net: Name=NetR8_2
+Added Pin To Net: NetName=RED Pin=VT1-2
+Added Net: Name=RED
+Added Class: Name=Основная схема
